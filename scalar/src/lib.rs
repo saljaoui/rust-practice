@@ -11,9 +11,9 @@ pub fn pro(a: i8, b: i8) -> i8 {
 }
 
 pub fn quo(a: f32, b: f32) -> i32 {
-    a/b as i32
+    (a/b) as i32
 }
 
 pub fn rem(a: f32, b: f32) -> i32 {
-    a%b as i32
+    (a%b) as i32
 }
