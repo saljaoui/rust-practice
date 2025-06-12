@@ -1,14 +1,19 @@
-pub fn add(left: u64, right: u64) -> u64 {
-    left + right
+pub fn sum(a: u8, b: u8) -> u8 {
+    a+b
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
+pub fn diff(a: i16, b: i16) -> i16 {
+    a-b
+}
 
-    #[test]
-    fn it_works() {
-        let result = add(2, 2);
-        assert_eq!(result, 4);
-    }
+pub fn pro(a: i8, b: i8) -> i8 {
+    a*b
+}
+
+pub fn quo(a: i32, b: i32) -> i32 {
+    a/b
+}
+
+pub fn rem(a: i32, b: i32) -> i32 {
+    a%b
 }
