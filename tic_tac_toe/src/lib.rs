@@ -12,7 +12,7 @@ pub fn tic_tac_toe(table: [[char; 3]; 3]) -> String {
 pub fn diagonals(player: char, table: [[char; 3]; 3]) -> bool {
     if table[0][0] == player && table[1][1] == player && table[2][2] == player {
         return true;
-    } else if anti_diagonal = table[0][2] == player && table[1][1] == player && table[2][0] == player {
+    } else if table[0][2] == player && table[1][1] == player && table[2][0] == player {
         return true;
     }
     false
