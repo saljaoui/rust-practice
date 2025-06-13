@@ -1,4 +1,3 @@
-pub fn doubtful(s: &str ) {
-    // s.push_str("?")
-    s = s + "?"
+pub fn doubtful(s: &mut String) {
+    s.push_str("?"); 
 }
