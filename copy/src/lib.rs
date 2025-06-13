@@ -1,5 +1,5 @@
 pub fn nbr_function(c: i32) -> (i32, f64, f64) {
-    (c, (c as f64).exp(), (c as f64).ln())
+    (c, (c as f64).exp(), (c as f64).abs().ln())
 }
 
 pub fn str_function(a: String) -> (String, String) {
@@ -13,7 +13,7 @@ pub fn str_function(a: String) -> (String, String) {
 pub fn vec_function(b: Vec<i32>) -> (Vec<i32>, Vec<f64>) {
     let mut res: Vec<f64> = Vec::new();
     for i in &b {
-        res.push((*i as f64).ln())
+        res.push((*i as f64).abs().ln())
     }
     (b, res)
 }
