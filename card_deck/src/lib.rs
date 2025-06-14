@@ -63,7 +63,7 @@ impl Rank {
     }
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct Card {
     pub suit: Suit,
     pub rank: Rank,
