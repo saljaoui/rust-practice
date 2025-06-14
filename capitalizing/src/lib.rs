@@ -11,13 +11,22 @@ pub fn capitalize_first(input: &str) -> String {
 }
 
 pub fn title_case(input: &str) -> String {
-    let split = input.split_whitespace();
+    // let split = input.split_whitespace();
     let mut res = String::new();
+    let mut next: bool = true; 
+    for s in input.chars() {
+        if next && s.is_lowercase() {
+            res.push_str(&s.to_uppercase().to_string());
+            next = false
+        } else {
+            res.push_str(&s.to_string());
+        }
+        if s.is_whitespace() {
+            next = true
+        }
 
-    for s in split {
-        res.push_str(&(capitalize_first(s) + " "))
     }
-    res.trim().to_string()
+    res.to_string()
 }
 
 pub fn change_case(input: &str) -> String {
