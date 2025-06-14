@@ -26,17 +26,18 @@ impl Circle {
         println!("{:?}", circle);
         println!("{:?}", self);
 
-    let dx = self.x - circle.x;
-    let dy = self.y - circle.y;
+    let dx = self.center.0 - circle.center.0;
+    let dy = self.center.1 - circle.center.1;
     let d = (dx * dx + dy * dy).sqrt();
     
     let sum = self.radius + circle.radius;
     let diff = (self.radius - circle.radius).abs();
     
     if d <= sum && d >= diff {
-        true
+        return true;
     }
     false
+}
 }
 
 #[derive(Debug, Clone, Copy)]
