@@ -1,6 +1,7 @@
 use std::collections::HashMap;
 
-pub fn word_frequency_counter(words: &[&str]) -> HashMap<String, usize> {
+
+pub fn word_frequency_counter(words: &[&str]) -> HashMap<&str, usize> {
     let mut hashMap_words = HashMap::new();
     let mut words_inserted: Vec<&str> = vec![];
     
