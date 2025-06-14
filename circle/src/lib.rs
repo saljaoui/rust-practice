@@ -50,4 +50,8 @@ impl Point {
     pub fn new(x: f64, y: f64) -> Self {
         Point (x, y)
     }
+
+    pub fn distance(&self, point: Point) -> f64 {
+        ((self.0 - point.0).powf(2.0) + (self.1 - point.1).powf(2.0)).sqrt()
+    }
 }

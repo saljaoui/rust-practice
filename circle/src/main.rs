@@ -15,15 +15,15 @@ fn main() {
     // println!("circle = {:?} area = {}", circle, circle.area());
     // println!("circle = {:?} diameter = {}", circle, circle.diameter());
     // println!("circle1 = {:?} diameter = {}", circle1, circle1.diameter());
-    println!(
-        "circle and circle1 intersect = {}",
-        circle.intersect(circle1)
-    );
-
     // println!(
-    //     "distance between {:?} and {:?} is {}",
-    //     point_a,
-    //     point_b,
-    //     point_a.distance(point_b)
+    //     "circle and circle1 intersect = {}",
+    //     circle.intersect(circle1)
     // );
+
+    println!(
+        "distance between {:?} and {:?} is {}",
+        point_a,
+        point_b,
+        point_a.distance(point_b)
+    );
 }
