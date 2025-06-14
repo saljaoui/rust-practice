@@ -1,0 +1,12 @@
+pub fn sum(a: &[i32]) -> i32 {
+    let mut res = 0; 
+    for i in a {
+        res += i
+    }
+    res
+}
+
+pub fn thirtytwo_tens() -> [i32; 32] {
+    let res:[i32; 32] = [10; 32];
+    res
+}
