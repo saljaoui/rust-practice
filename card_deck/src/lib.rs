@@ -24,7 +24,7 @@ impl Suit {
             1 => Suit::Diamond,
             2 => Suit::Spade,
             3 => Suit::Club,
-            _ => todo!(),
+            _ => Suit::Spade,
         }
     }
 
@@ -34,7 +34,7 @@ impl Suit {
             1 => Suit::Diamond,
             2 => Suit::Spade,
             3 => Suit::Club,
-            _ => todo!(),
+            _ => Suit::Spade,
         }
     }
 }
@@ -47,7 +47,7 @@ impl Rank {
             11 => Rank::Jack,
             12 => Rank::Queen,
             13 => Rank::King,
-            _ => todo!(),
+            _ => Rank::Ace,
         }
     }
 
@@ -58,7 +58,7 @@ impl Rank {
             11 => Rank::Jack,
             12 => Rank::Queen,
             13 => Rank::King,
-            _ => todo!(),
+            _ => Rank::Ace,
         }
     }
 }
