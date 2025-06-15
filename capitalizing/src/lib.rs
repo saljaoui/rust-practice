@@ -11,7 +11,6 @@ pub fn capitalize_first(input: &str) -> String {
 }
 
 pub fn title_case(input: &str) -> String {
-    // let split = input.split_whitespace();
     let mut res = String::new();
     let mut next: bool = true; 
     for s in input.chars() {
