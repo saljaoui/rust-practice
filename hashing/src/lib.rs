@@ -11,7 +11,10 @@ pub fn mean(list: &[i32]) -> f64 {
 pub fn median(list: &[i32]) -> i32 {
 let mut vec: Vec<i32> = list.iter().cloned().collect();
 vec.sort();
-vec[list.len()/2]
+if list.len() % 2 == 0 {
+    vec[list.len()/2]
+}
+vec[list.len()/2 - 1]
 }
 
 pub fn mode(list: &[i32]) -> i32 {
