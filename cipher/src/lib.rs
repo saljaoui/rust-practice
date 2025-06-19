@@ -7,7 +7,7 @@ pub fn cipher(original: &str, ciphered: &str) -> Result<(), CipherError> {
 
     let mut res: String = String::new();
 
-    if original == "" {
+    if original == "" || ciphered == "" {
          return Err(CipherError { expected: "".to_string() });
     }
 
