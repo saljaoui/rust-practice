@@ -7,6 +7,10 @@ pub fn cipher(original: &str, ciphered: &str) -> Result<(), CipherError> {
 
     let mut res: String = String::new();
 
+    if original == "" {
+         return Err(CipherError { expected: "".to_string() });
+    }
+
     for o in original.chars() {
         if o.is_ascii_alphabetic() {
             if o.is_ascii_lowercase() {
