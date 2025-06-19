@@ -19,7 +19,7 @@ pub fn cipher(original: &str, ciphered: &str) -> Result<(), CipherError> {
         }
     }
     if res != ciphered {
-        return Err(CipherError { expected: "1Svool 2dliow!".to_string() });
+        return Err(CipherError { expected: ciphered.to_string() });
     }
     // println!("{:?}", res);
     Ok(())
