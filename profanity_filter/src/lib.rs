@@ -1,8 +1,10 @@
 // Empty file
 pub fn check_ms(message: &str) -> Result<&str, &str> {
 
-  if message == "stupid" {
-    return Ok("hello there")
+  println!("{:?}", message);
+  if message.contains("stupid") || message.is_empty() {
+    return Err("ERROR: illegal")
   }
-  Err("ERROR: illegal")
+  Ok("hello there")
+  
 }
