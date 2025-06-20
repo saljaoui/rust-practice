@@ -26,7 +26,9 @@ impl TodoList {
 let contents = read_to_string(path).unwrap_or("is_error".to_string());
 let err = json::parse(&contents).err();
 if contents == "is_error" {
-     return Err(Box::new(ParseErr::Empty));
+     return Err(Box::new(ReadErr {
+        child_err: Box::new(err.unwrap())
+     }));
 }
 // print!(".....{:?}", err);
 if err != None {
