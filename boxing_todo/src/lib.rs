@@ -23,9 +23,11 @@ pub struct TodoList {
 impl TodoList {
     pub fn get_todo(path: &str) -> Result<TodoList, Box<dyn Error>> {
 // let mut file= File::open(path).unwrap();
-let contents = read_to_string(path).unwrap();
+let contents = read_to_string(path).unwrap_or("is_error".to_string());
 let err = json::parse(&contents).err();
-
+if contents == "is_error" {
+     return Err(Box::new(ParseErr::Empty));
+}
 // print!(".....{:?}", err);
 if err != None {
     return Err(Box::new(ParseErr::Malformed(Box::new(err.unwrap()))));
