@@ -24,10 +24,12 @@ impl TodoList {
     pub fn get_todo(path: &str) -> Result<TodoList, Box<dyn Error>> {
 // let mut file= File::open(path).unwrap();
 let contents = read_to_string(path).unwrap_or("is_error".to_string());
+let err2 = read_to_string(path).err();
+
 let err = json::parse(&contents).err();
 if contents == "is_error" {
      return Err(Box::new(ReadErr {
-        child_err: Box::new(err.unwrap())
+        child_err: Box::new(err2.unwrap())
      }));
 }
 // print!(".....{:?}", err);
