@@ -28,7 +28,6 @@ let err = json::parse(&contents).err();
 
 // print!(".....{:?}", err);
 if err != None {
-   
     return Err(Box::new(ParseErr::Malformed(Box::new(err.unwrap()))));
 }
 // if let Err(e) = err {
@@ -99,3 +98,6 @@ let mut tasks: Vec<_> = Vec::new();
         // }
 
         // Ok(TodoList { title, tasks })
+
+
+
