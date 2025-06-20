@@ -56,7 +56,8 @@ let mut tasks: Vec<_> = Vec::new();
     if tasks.is_empty() {
         // let box = Box::new()
         // ParseErr::Empty
-        return  Err("Failed to parse todo file:".into());
+        // "Failed to parse todo file:".into()
+        return  Err(Box::new(ParseErr::Empty));
         // Err()
     }
 
