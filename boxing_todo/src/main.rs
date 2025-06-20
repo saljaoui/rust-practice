@@ -30,6 +30,10 @@ fn main() {
     ];
 
     for (name, content) in files {
+
+        // println!("<<<<<<<<<<<<<<{:?}", name);
+        // println!("{:?}", content);
+
         File::create(name)
             .unwrap()
             .write(content.as_bytes())
