@@ -31,10 +31,8 @@ pub fn calculate_macros(foods: &[Food]) -> json::JsonValue {
     for f in foods {
         println!("{:?}", f);
         let kcal_str = f.calories.1.trim_end_matches("kcal");
-        if let Ok(kcal_val) = kcal_str.parse::<f64>() {
-            cals += kcal_val * f.nbr_of_portions;
-        }
-
+        cals += kcal_str.parse::<f64>().unwrap() * f.nbr_of_portions;
+        
         carbs += f.carbs * f.nbr_of_portions;
         proteins += f.proteins * f.nbr_of_portions;
         fats += f.fats * f.nbr_of_portions;
