@@ -1,7 +1,7 @@
 pub fn stars(n: u32) -> String {
     let mut res: String = String::new();
     for i in 0..2_i32.pow(n) {
-        print!("*");
+        res.push('*')
     }
     res
 
