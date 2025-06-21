@@ -10,7 +10,6 @@ pub fn score(st: &str) -> u32 {
             'J'|'X' => res += 8,
             'Q'|'Z' => res += 10,
             _ => res += 0
-
         }
     }
 

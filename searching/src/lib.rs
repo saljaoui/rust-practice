@@ -7,5 +7,5 @@ pub fn search(array: &[i32], key: i32) -> Option<usize> {
             res += 1;
         }
     }
-    Some(0)
+    None
 }
