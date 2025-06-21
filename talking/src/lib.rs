@@ -1,27 +1,29 @@
 pub fn talking(text: &str) -> &str {
-    if text == "" {
+    if text.trim() == "" {
         return "Just say something!";
     }
-    
-    if is_all_uppercase(text) && text.contains("!") {
-        return "There is no need to yell, calm down!";
-    } else if  is_all_uppercase(text) && text.contains("?") {
+    if is_all_uppercase(text) && text.contains("?") {
         return "Quiet, I am thinking!";
-    } else if text.contains("?") {
+    } else if !is_all_uppercase(text) && text.contains("!") {
+        return "Interesting";
+    } else if text[text.len()-1..text.len()].contains("?") {
         return "Sure.";
+    } else if is_all_uppercase(text) || text.contains("!") {
+        return "There is no need to yell, calm down!";
     } else {
         return "Interesting";
     }
-    ""
 }
 
 fn is_all_uppercase(text: &str) -> bool {
-    // println!("{:?}", text);
+    let mut has_alpha = false;
     for t in text.chars() {
-        if t.is_alphabetic() && t.is_lowercase() {
-            // println!(">>>{:?}", t);
-            return false;
+        if t.is_alphabetic() {
+            has_alpha = true;
+            if t.is_lowercase() {
+                return false;
+            }
         }
     }
-    true
+    has_alpha
 }
