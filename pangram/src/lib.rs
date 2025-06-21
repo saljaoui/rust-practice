@@ -1,10 +1,12 @@
 pub fn is_pangram(s: &str) -> bool {
     let mut res: String = String::new();
     for i in s.chars() {
-
-        if !res.contains(&i.to_string()) && (i.is_lowercase() || i.is_uppercase()) {
-            res.push(i);
+        for new in i.to_lowercase() {
+            if !res.contains(&new.to_string()) && new.is_alphabetic() {
+                res.push(new);
+            }
         }
     }
+    println!("{:?}", res);
     res.len() == 26
 }
