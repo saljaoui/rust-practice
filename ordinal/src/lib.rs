@@ -18,7 +18,7 @@ pub fn num_to_ordinal(x: u32) -> String {
         4..=10 => {
             return format!("{}th", x);
         },
-        _ =>  println!("X{}" ,x)
+        _ =>  return format!("{}th", x);
     }
 
     "".to_string()
