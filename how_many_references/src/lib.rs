@@ -19,7 +19,7 @@ impl Node {
         // drop(element);
         let mut new_vec = vec![];
         for i in &self.ref_list {
-            if *element != *i {
+            if element != *i {
                 new_vec.push(i.clone())
             }
         }
