@@ -26,10 +26,20 @@ impl GameSession {
         (self.p2.0.clone(), self.p2.1)
     }
     pub fn update_score(&mut self, user_name: String) {
+        println!("{:?}", self.p1.1);
+        println!("<{:?}", (self.nb_games + 1) / 2);
+        if (self.nb_games + 1) / 2 == self.p1.1 {
+        println!(">{:?}", self.p1.1);
+        println!(">{:?}", self.nb_games);
+        return
+        }
+        println!("p");
+
+
         if self.p1.1 + self.p2.1 < self.nb_games {
             if self.p1.0 == user_name {
                 self.p1.1 += 1
-            } else {
+            } else if self.p2.0 == user_name {
                 self.p2.1 += 1
             }
         }
