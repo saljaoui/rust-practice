@@ -19,7 +19,7 @@ impl Node {
         // drop(element);
         let mut new_vec = vec![];
         for i in &self.ref_list {
-            if element != *i {
+            if  !Rc::ptr_eq(i ,&element) {
                 new_vec.push(i.clone())
             }
         }
