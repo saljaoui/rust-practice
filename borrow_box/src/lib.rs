@@ -37,6 +37,7 @@ impl GameSession {
         // println!("{:?}", self);
     }
     pub fn delete(self) -> String {
-        "game deleted: id -> 0".to_string()
+        // "game deleted: id -> 0".to_string()
+        format!("game deleted: id -> {}", self.id)
     }
 }

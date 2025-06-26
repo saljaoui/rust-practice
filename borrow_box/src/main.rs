@@ -22,7 +22,7 @@ fn main() {
     println!("{:?}", game.delete());
     // output : "game deleted: id -> 0"
 
-    game.read_winner();
+    // game.read_winner();
     // this will give error
     // because the game was dropped, no longer exists on the heap
 }
