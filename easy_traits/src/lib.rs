@@ -23,7 +23,7 @@ impl AppendStr for StringValue {
 
         for s in self.value.chars() {
             // println!("{:?}", s);
-            if !s.is_ascii_punctuation() {
+            if !s.is_ascii_punctuation() || s == '-' {
                 res.push(s)
             }
         }
@@ -35,9 +35,27 @@ impl AppendStr for StringValue {
     }
 
     fn append_number(&mut self, nb_to_append: f64) -> Self {
-        self.value.push_str(&nb_to_append.abs().to_string());
+        self.value.push_str(&nb_to_append.to_string());
         Self {
             value: self.value.clone()
         }
     }
 }
+
+ #[test]
+    fn test_append_number() {
+        let mut str_aux = StringValue {
+            value: String::from(""),
+        };
+
+        assert_eq!(String::from("-1"), str_aux.append_number(-1.0).value);
+
+        assert_eq!(String::from("-15"), str_aux.append_number(5.0).value);
+
+        assert_eq!(String::from("-155.5"), str_aux.append_number(5.5).value);
+
+        assert_eq!(
+            String::from("-1555"),
+            str_aux.remove_punctuation_marks().value
+        );
+    }
