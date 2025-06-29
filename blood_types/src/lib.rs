@@ -44,10 +44,10 @@ impl FromStr for BloodType {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let antigen: Antigen = s.parse().unwrap();
-        let rhFactor: RhFactor = s.parse().unwrap();
+        let rh_factor: RhFactor = s.parse().unwrap();
         Ok(BloodType {
             antigen: antigen, 
-            rh_factor: rhFactor
+            rh_factor: rh_factor
         })
     }
 }
