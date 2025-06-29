@@ -24,9 +24,9 @@ impl<T: std::ops::Add<Output = T>> Sub for ThreeDVector<T> {
     type Output = Self;
     fn sub(self, other: Self) -> Self {
         Self {
-            i: self.i + other.i,
-            j: self.j + other.j,
-            k: self.k + other.k,
+            i: self.i - other.i,
+            j: self.j - other.j,
+            k: self.k - other.k,
 
         }
     }
