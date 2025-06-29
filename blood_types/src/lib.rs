@@ -26,13 +26,13 @@ impl FromStr for Antigen {
     type Err = String;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        if s.contains("AB") {
+        if s.contains("AB") && s.len() == 3 {
             return Ok(Antigen::AB);
-        } else if s.contains("A") {
+        } else if s.contains("A") && s.len() == 2 {
             return Ok(Antigen::A);
-        } else if s.contains("B") {
+        } else if s.contains("B") && s.len() == 2 {
             return Ok(Antigen::B);
-        } else if s.contains("O") {
+        } else if s.contains("O") && s.len() == 2 {
             return Ok(Antigen::O);
         }
         Err(format!("Invalid blood Antigen: {}", s))
@@ -45,6 +45,8 @@ impl FromStr for BloodType {
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let antigen: Antigen = s.parse().unwrap();
         let rh_factor: RhFactor = s.parse().unwrap();
+                println!("{:?}", antigen);
+        println!("{:?}", rh_factor);
         Ok(BloodType {
             antigen: antigen, 
             rh_factor: rh_factor
