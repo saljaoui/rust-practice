@@ -20,7 +20,7 @@ impl<T: std::ops::Add<Output = T>> Add for ThreeDVector<T> {
     }
 }
 
-impl<T: std::ops::Add<Output = T>> Sub for ThreeDVector<T> {
+impl<T: std::ops::Sub<Output = T>> Sub for ThreeDVector<T> {
     type Output = Self;
     fn sub(self, other: Self) -> Self {
         Self {
