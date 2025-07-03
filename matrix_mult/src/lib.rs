@@ -12,8 +12,9 @@ impl <T: Scalar<Item = T> + std::fmt::Debug> Matrix<T> {
 }
 
 impl<T:Clone> Matrix<T> {
-	// pub fn number_of_cols(&self) -> usize {
-	// }
+	pub fn number_of_cols(&self) -> usize {
+        self.0[0].len()
+	}
 
 	pub fn number_of_rows(&self) -> usize {
         self.0.len()
