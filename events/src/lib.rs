@@ -29,7 +29,8 @@ use std::fmt;
 
 impl fmt::Display for Notification {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "({:?}, {}, {})", self.position, self.size, self.content)
+        let colored_content = self.content.truecolor(self.color.0, self.color.1, self.color.2);
+        write!(f, "({:?}, {}, {})", self.position, self.size, colored_content)
     }
 }
 
