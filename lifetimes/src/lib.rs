@@ -1,4 +1,4 @@
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Person<'s>{
 	pub name: &'s str,
 	pub age: u8,
