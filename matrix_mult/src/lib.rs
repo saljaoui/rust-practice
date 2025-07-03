@@ -1,5 +1,5 @@
 pub use lalgebra_scalar::*;
-pub use matrix_ops::*;
+// pub use matrix_ops::*;
 use std::ops::*;
 
 #[derive(Debug, PartialEq, Clone)]
@@ -33,6 +33,10 @@ impl<T: Clone + std::ops::Mul<Output = T> + std::ops::Add<Output = T>> Mul for M
     type Output = Option<Matrix<T>>;
 
     fn mul(self, rhs: Self) -> Option<Matrix<T>> {
+
+         if self.0[0].len() != rhs.0[0].len() { return None; }
+        else if self.0[1].len() != rhs.0[1].len() { return None; }
+
         let a = self.0[0][0].clone();
         let c = self.0[1][0].clone();
         let b = self.0[0][1].clone();
