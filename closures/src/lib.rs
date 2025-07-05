@@ -1,4 +1,4 @@
-fn first_fifty_even_square() -> Vec<i32> {
+pub fn first_fifty_even_square() -> Vec<i32> {
 
     let mut res = vec![];
     for i in 2..=100 {
