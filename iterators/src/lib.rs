@@ -1,22 +1,31 @@
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Debug)]
 pub struct Collatz {
     pub v: u64,
 }
 
-// impl Iterator for Collatz {
-//     type Item = u64;
-//     fn next(&mut self) -> Option<Self::Item> {
-//         let current = self.curr;
+impl Iterator for Collatz {
+    type Item = Self;
 
-//         self.curr = self.next;
-//         self.next = current + self.next;
-//         Some(current)
-//     }
-// }
+    fn next(&mut self) -> Option<Self::Item> {
+        let current = self.v;
 
-// impl Collatz {
-// 	pub fn new(n: u64) -> Self {}
-// }
+        if current == 1 {
+            return None;
+        } else if current % 2 == 0 {
+            self.v = current / 2;
+        } else {
+            self.v = current * 3 + 1;
+        }
+
+        Some(Collatz { v: current })
+    }
+}
+
+impl Collatz {
+    pub fn new(n: u64) -> Self {
+        Self { v: n }
+    }
+}
 
 pub fn collatz(n: u64) -> usize {
      if n == 1 || n == 0 {
