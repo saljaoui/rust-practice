@@ -31,6 +31,6 @@ impl<'a> Numbers<'a> {
     pub fn highest_three(&self) -> Vec<u32> {
         let mut vec = self.numbers.clone().to_vec();
         vec.sort();
-        vec[vec.len()-3..].to_vec()
+        vec[vec.len()-3..].to_vec().into_iter().rev().collect()
     }
 }
