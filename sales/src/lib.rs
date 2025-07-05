@@ -10,8 +10,8 @@ impl Store {
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Cart {
-    items: Store,
-    receipt: Vec<f64>
+    pub items: Store,
+    pub receipt: Vec<f64>
 }
 
 impl Cart {
