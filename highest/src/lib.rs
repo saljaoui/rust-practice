@@ -28,5 +28,9 @@ impl<'a> Numbers<'a> {
         Some(res)
     }
 
-    // pub fn highest_three(&self) -> Vec<u32> {}
+    pub fn highest_three(&self) -> Vec<u32> {
+        let mut vec = self.numbers.clone().to_vec();
+        vec.sort();
+        vec[vec.len()-3..].to_vec()
+    }
 }

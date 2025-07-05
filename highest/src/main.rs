@@ -6,6 +6,6 @@ fn main() {
     // println!("{:?}", n);
     // println!("{:?}", n.list());
     // println!("{:?}", n.highest());
-    println!("{:?}", n.latest());
-    // println!("{:?}", n.highest_three());
+    // println!("{:?}", n.latest());
+    println!("{:?}", n.highest_three());
 }
