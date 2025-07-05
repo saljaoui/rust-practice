@@ -15,5 +15,5 @@ fn main() {
 
     println!("{:?}", cart.generate_receipt());
 
-    // println!("{:?}", cart);
+    println!("{:?}", cart);
 }
