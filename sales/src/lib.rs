@@ -11,7 +11,7 @@ impl Store {
 #[derive(Debug, Clone, PartialEq)]
 pub struct Cart {
     pub items: Store,
-    pub receipt: Vec<f64>
+    pub receipt: Vec<f32>
 }
 
 impl Cart {
