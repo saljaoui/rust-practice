@@ -1,5 +1,8 @@
 pub fn get_products(arr: Vec<usize>) -> Vec<usize> {
     let mut vec: Vec<usize> = vec![];
+    if arr.len() == 1 {
+        return vec;
+    }
     for i in &arr {
         vec.push(res(&arr, *i))
     }
